@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogStream | Migration Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="logo">Log<span>Stream</span></div>
+            <div class="upload-area">
+                <input type="file" id="csvFile" accept=".csv" hidden>
+                <label for="csvFile" class="btn-secondary">Choisir CSV</label>
+                <button id="uploadBtn" class="btn-primary">Lancer l'import</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="stats-grid">
+                <div class="card">
+                    <span class="label">Lignes Insérées</span>
+                    <span id="statInserted" class="value">0</span>
+                </div>
+                <div class="card">
+                    <span class="label">Doublons Ignorés</span>
+                    <span id="statSkipped" class="value">0</span>
+                </div>
+                <div class="card">
+                    <span class="label">Status</span>
+                    <span id="statStatus" class="value">Prêt</span>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="table-header">
+                    <h2>Flux de migration</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Rechercher un titre, un hash...">
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date (UTC)</th>
+                                <th>Élément</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
